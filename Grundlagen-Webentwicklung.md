@@ -23,7 +23,7 @@ Tags werden genutzt um den Code einer Website zu strukturieren. Meistens gibt es
 
 Diesen Code könntet ihr nun in einen Texteditor kopieren, als .html-Datei speichern und diese Datei dann im Browser öffnen. Schon habt ihr eure erste Webseite erstellt.
 
-
+![First webpage](https://github.com/sggtgi/webdev/blob/main/images/first.PNG)
 
 
 ### `<body>`
@@ -39,6 +39,8 @@ Das hier ist ein Paragraph. Und ein Link zur Webseite <a href="https://www.w3sch
 <img src="image.jpg" width="500" height="333">
 
 ```
+
+![webpage with image and link](https://github.com/sggtgi/webdev/blob/main/images/second.PNG)
 
 Beachtet, dass in diesem Fall das Bild "image.jpg" an der selben Stelle wie eure .html-Datei gespeichert sein muss, um angezeigt werden zu können.
 Weitere Elemente werden z.B. auf der Seite [W3Schools](https://www.w3schools.com/html) genauer und mit zahlreichen Beispielen erläutert.
