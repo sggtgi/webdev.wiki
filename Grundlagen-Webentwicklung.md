@@ -24,8 +24,10 @@ Tags werden genutzt um den Code einer Website zu strukturieren. Meistens gibt es
 Diesen Code könntet ihr nun in einen Texteditor kopieren, als .html-Datei speichern und diese Datei dann im Browser öffnen. Schon habt ihr eure erste Webseite erstellt.
 
 
+
+
 ### `<body>`
-Im <body> eurer Webseite könnt ihr die dargestellten Inhalte anpassen. Zum Beispiel können Paragraphen, Überschriften, Bilder oder Links hinzugefügt werden. Die Inhalte können dabei verschachtelt sein. Beispielsweise könnte Code der eine Überschrift, Text mit Link und ein Bild darstellt wie folgt aussehen:
+Im `<body>` eurer Webseite könnt ihr die dargestellten Inhalte anpassen. Zum Beispiel können Paragraphen, Überschriften, Bilder oder Links hinzugefügt werden. Die Inhalte können dabei verschachtelt sein. Beispielsweise könnte Code der eine Überschrift, Text mit Link und ein Bild darstellt wie folgt aussehen:
 
 ```
 <h2>Überschrift 2</h2>
@@ -39,16 +41,23 @@ Das hier ist ein Paragraph. Und ein Link zur Webseite <a href="https://www.w3sch
 ```
 
 Beachtet, dass in diesem Fall das Bild "image.jpg" an der selben Stelle wie eure .html-Datei gespeichert sein muss, um angezeigt werden zu können.
+Weitere Elemente werden z.B. auf der Seite [W3Schools](https://www.w3schools.com/html) genauer und mit zahlreichen Beispielen erläutert.
 
 ### `<head>`
 
-Im Head sind die Metadaten der Webseite gespeichert. Diese werden nicht im Browser angezeigt aber können zum Beispiel Suchmaschinen dabei helfen die Webseite besser zu kategorisieren. Außerdem können im head tags wie `<script>` und `<style>` angegeben werden, die dabei helfen die Webseite zu gestalten und interaktive Elemente hinzuzufügen.
+Im Head sind die Metadaten der Webseite gespeichert. Diese werden nicht im Browser angezeigt aber können zum Beispiel Suchmaschinen dabei helfen die Webseite besser zu kategorisieren. Außerdem können im head tags wie `<script>` und `<style>` angegeben werden, die dabei helfen die Webseite zu gestalten und interaktive Elemente hinzuzufügen. Diese werden im Folgenden genauer erläutert.
 
 # [CSS](https://www.w3schools.com/css) 
+CSS steht für Cascading Style Sheets und wird dafür genutzt das Layout einer Webseite zu formatieren. Es können unter anderem Farben, Schriftarten und die Position von Elementen angepasst werden.
+Es gibt verschiedene Möglichkeiten den style von Elementen zu verändern:
+* **Inline** - style Attribut innerhalb des HTML Elements ändern
+* **Internal** - `<style>` im header
+* **External** - externe .css-Datei die über einen <link> im `<head>` geladen wird
 
-### <style>
+
+### `<style>`
 
 # [JavaScript](https://www.w3schools.com/js)
 
-### <script>
+### `<script>`
 
