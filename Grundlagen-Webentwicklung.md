@@ -1,20 +1,54 @@
-# <a href="https://www.w3schools.com/html" target="_blank">HTML</a>
-Eine Website kann unter anderem in einer .html Datei gespeichert werden. Diese könnt ihr dann einfach auf eurem Rechner in einem Browser öffnen. Mit einem Texteditor oder fortgeschritteneren Tools lässt sich diese HTML Datei öffnen und verändern. Probiert das doch einfach Mal mit dieser [Datei]() _Beispieldatei noch erstellen_ aus.
+# [HTML](https://www.w3schools.com/html)
+Eine Website kann in einer .html Datei gespeichert werden. Diese könnt ihr dann einfach auf eurem Rechner in einem Browser öffnen. Mit einem Texteditor oder fortgeschritteneren Tools lässt sich diese HTML Datei öffnen und verändern.
 
 ## Tags
-Tags werden genutzt um den Code einer Website zu strukturieren
+Tags werden genutzt um den Code einer Website zu strukturieren. Meistens gibt es jeweils einen Start- und Endtag die ein Element umschließen. Die Grundstruktur einer Website besteht mindestens aus den Elementen `<html>`, `<head>` und `<body>`. Der Code sieht dann wie folgt aus:
 
-...
+```
+<!DOCTYPE html>
+<html>
+<head>
 
-### head
+<title>Titel der Webseite</title>
 
-### body
+</head>
+<body>
 
-# <a href="https://www.w3schools.com/css" target="_blank">CSS</a>  
+<h1>Überschrift</h1>
+<p>Das ist ein Paragraph</p>
+
+</body>
+</html>
+```
+
+Diesen Code könntet ihr nun in einen Texteditor kopieren, als .html-Datei speichern und diese Datei dann im Browser öffnen. Schon habt ihr eure erste Webseite erstellt.
+
+
+### `<body>`
+Im <body> eurer Webseite könnt ihr die dargestellten Inhalte anpassen. Zum Beispiel können Paragraphen, Überschriften, Bilder oder Links hinzugefügt werden. Die Inhalte können dabei verschachtelt sein. Beispielsweise könnte Code der eine Überschrift, Text mit Link und ein Bild darstellt wie folgt aussehen:
+
+```
+<h2>Überschrift 2</h2>
+
+<p>
+Das hier ist ein Paragraph. Und ein Link zur Webseite <a href="https://www.w3schools.com/">W3Schools.com</a> auf der es gute Erklärungen und "Try it yourself" Elemente gibt.
+</p>
+
+<img src="image.jpg" width="500" height="333">
+
+```
+
+Beachtet, dass in diesem Fall das Bild "image.jpg" an der selben Stelle wie eure .html-Datei gespeichert sein muss, um angezeigt werden zu können.
+
+### `<head>`
+
+Im Head sind die Metadaten der Webseite gespeichert. Diese werden nicht im Browser angezeigt aber können zum Beispiel Suchmaschinen dabei helfen die Webseite besser zu kategorisieren. Außerdem können im head tags wie `<script>` und `<style>` angegeben werden, die dabei helfen die Webseite zu gestalten und interaktive Elemente hinzuzufügen.
+
+# [CSS](https://www.w3schools.com/css) 
 
 ### <style>
 
-#  <a href="https://www.w3schools.com/js" target="_blank">JavaScript</a>
+# [JavaScript](https://www.w3schools.com/js)
 
 ### <script>
 
