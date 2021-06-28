@@ -52,14 +52,35 @@ Im Head sind die Metadaten der Webseite gespeichert. Diese werden nicht im Brows
 # [CSS](https://www.w3schools.com/css) 
 CSS steht für Cascading Style Sheets und wird dafür genutzt das Layout einer Webseite zu formatieren. Es können unter anderem Farben, Schriftarten und die Position von Elementen angepasst werden.
 Es gibt verschiedene Möglichkeiten den style von Elementen zu verändern:
-* **Inline** - style Attribut innerhalb des HTML Elements ändern
+* **Inline** - style Attribut innerhalb des HTML Elements 
+
+`<h1 style="color:blue;">A Blue Heading</h1>`
+
 * **Internal** - `<style>` im header
+````
+<head>
+...
+<style>
+h1 {
+  color: blue;
+}
+</style>
+...
+</head>
+````
 * **External** - externe .css-Datei die über einen <link> im `<head>` geladen wird
+````
+<head>
+...
+<link rel="stylesheet" href="style.css">
+...
+</head>
+````
+  * Der Code wird genau so wie zuvor strukturiert, jedoch in der Datei style.css gespeichert, die in diesem Beispiel an der selben Stelle wie die .html-Datei abgelegt ist.
 
 
-### `<style>`
 
 # [JavaScript](https://www.w3schools.com/js)
-
+Mit JavaScript können Webseiten dynamisch und interaktiv gestaltet werden. Es können zum Beispiel Buttons oder Formulare hinzugefügt oder Inhalte dynamisch geändert werden. Es gibt außerdem eine Vielzahl sogenannter JavaScript libraries, die diverse Funktionalitäten bereitstellen. 
 ### `<script>`
 
