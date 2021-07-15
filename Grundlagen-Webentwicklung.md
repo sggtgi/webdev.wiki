@@ -81,6 +81,28 @@ h1 {
 
 
 # [JavaScript](https://www.w3schools.com/js)
-Mit JavaScript können Webseiten dynamisch und interaktiv gestaltet werden. Es können zum Beispiel Buttons oder Formulare hinzugefügt oder Inhalte dynamisch geändert werden. Es gibt außerdem eine Vielzahl sogenannter JavaScript libraries, die diverse Funktionalitäten bereitstellen. 
-### `<script>`
+Mit JavaScript können Webseiten dynamisch und interaktiv gestaltet werden. Es können zum Beispiel Buttons oder Formulare hinzugefügt oder Inhalte dynamisch geändert werden. 
+Skripte werden häufig von extern über den tag `<script>` geladen. Das kann dann zum Beispiel wie folgt aussehen, wenn man wie hier Leaflet laden möchte: `<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>` 
+Dieser tag wird dann im head des HTML Dokuments geladen und daraufhin können die Leaflet-Funktionen für deine Webseite genutzt werden. Bei Leaflet handelt es sich um eine sogenannte library von denen es viele verschiedene gibt, die diverse Funktionalitäten bereitstellen. Wir nutzen hier Leaflet als Beispiel, da es uns als Open Source ermöglicht interaktive Karten in unsere Webseite einzubinden. Auf dieser [Wiki-Seite](https://github.com/sggtgi/webdev/wiki/Leaflet) werden die Funktionen von Leaflet genauer beschrieben.
 
+Neben der Möglichkeit externe libraries zu nutzen, kann man auch eigene JS Funktionen erstellen. Dazu erstellt man in der Regel eine .js-Datei, die man dann mit entsprechenden (Text)-Editoren bearbeiten kann. Die Datei könnte zum Beispiel `meinSkript.js` heißen und würde durch `<script src="meinSkript.js"></script>` im head in eure Webseite eingebunden.
+
+Neben dem Laden externer Skripte kann man auch den HTML-Code selber bearbeiten und interaktiv gestalten. Hier ein kurzes Beispiel wie ein Button erstellt wird, der beim Klicken das aktuelle Datum anzeigt:
+
+```
+<html>
+<body>
+
+<h2>Mein erster Button</h2>
+
+<button type="button"
+onclick="document.getElementById('demo').innerHTML = Date()">
+Datum und Uhrzeit</button>
+
+<p id="demo"></p>
+
+</body>
+</html> 
+```
+
+![First webpage](https://github.com/sggtgi/webdev/blob/main/images/firstButton.PNG)
