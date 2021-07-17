@@ -7,17 +7,20 @@ Tags werden genutzt um den Code einer Website zu strukturieren. Meistens gibt es
 ```
 <!DOCTYPE html>
 <html>
+
 <head>
 
-<title>Titel der Webseite</title>
+    <title>Titel der Webseite</title>
 
 </head>
+
 <body>
 
-<h1>Überschrift</h1>
-<p>Das ist ein Paragraph</p>
+    <h1>Überschrift</h1>
+    <p>Das ist ein Paragraph</p>
 
 </body>
+
 </html>
 ```
 
@@ -30,14 +33,14 @@ Diesen Code könntet ihr nun in einen Texteditor kopieren, als .html-Datei speic
 Im `<body>` eurer Webseite könnt ihr die dargestellten Inhalte anpassen. Zum Beispiel können Paragraphen, Überschriften, Bilder oder Links hinzugefügt werden. Die Inhalte können dabei verschachtelt sein. Beispielsweise könnte Code der eine Überschrift, Text mit Link und ein Bild darstellt wie folgt aussehen:
 
 ```
-<h2>Überschrift 2</h2>
+    <h2>Überschrift 2</h2>
 
-<p>
-Das hier ist ein Paragraph. Und ein Link zur Webseite <a href="https://www.w3schools.com/">W3Schools.com</a> auf der es gute Erklärungen und "Try it yourself" Elemente gibt.
-</p>
+    <p>
+        Das hier ist ein Paragraph. Und ein Link zur Webseite <a href="https://www.w3schools.com/">W3Schools.com</a> auf
+        der es gute Erklärungen und "Try it yourself" Elemente gibt.
+    </p>
 
-<img src="image.jpg" width="500" height="333">
-
+    <img src="image.jpg" width="500" height="333">
 ```
 
 ![webpage with image and link](https://github.com/sggtgi/webdev/blob/main/images/second.PNG)
@@ -59,21 +62,23 @@ Es gibt verschiedene Möglichkeiten den style von Elementen zu verändern:
 * **Internal** - `<style>` im header
 ````
 <head>
-...
-<style>
-h1 {
-  color: blue;
-}
-</style>
-...
+
+    ...
+    <style>
+        h1 {
+            color: blue;
+        }
+    </style>
+    ...
+
 </head>
 ````
 * **External** - externe .css-Datei die über einen <link> im `<head>` geladen wird
 ````
 <head>
-...
-<link rel="stylesheet" href="style.css">
-...
+     ...
+     <link rel="stylesheet" href="style.css">
+     ...
 </head>
 ````
   * Der Code wird genau so wie zuvor strukturiert, jedoch in der Datei style.css gespeichert, die in diesem Beispiel an der selben Stelle wie die .html-Datei abgelegt ist.
