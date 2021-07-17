@@ -4,7 +4,11 @@ Außerdem findet ihr auf den Seiten auch die Leaflet [Dokumentation](https://lea
 
 # Libraries
 
-Libraries werden wie eigene Skripte im head zur Webseite geladen. Dabei gibt es unterschiedliche Möglichkeiten. Erstens kann man libraries lokal oder mit Hilfe eines sogenannten package-Managers installieren und dann z.B. so `<script src="/path/to/leaflet.js"></script>` einladen. Wir nutzen aber erstmal den einfacheren Weg und laden eine gehostete Version, für die keine Installation notwendig ist. Bei Leaflet müssen dabei sowohl eine CSS als auch eine JavaScript Datei geladen werden. Das sieht dann wie folgt aus:
+Libraries werden wie eigene Skripte im head zur Webseite geladen. Dabei gibt es unterschiedliche Möglichkeiten. Erstens kann man libraries lokal oder mit Hilfe eines sogenannten package-Managers installieren und dann z.B. so 
+
+`<script src="/path/to/leaflet.js"></script>` 
+
+einladen. Wir nutzen aber erstmal den einfacheren Weg und laden eine gehostete Version, für die keine Installation notwendig ist. Bei Leaflet müssen dabei sowohl eine CSS als auch eine JavaScript Datei geladen werden. Das sieht dann wie folgt aus:
 
 ```
 <head>
