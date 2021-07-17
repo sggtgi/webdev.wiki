@@ -87,22 +87,38 @@ Dieser tag wird dann im head des HTML Dokuments geladen und daraufhin können di
 
 Neben der Möglichkeit externe libraries zu nutzen, kann man auch eigene JS Funktionen erstellen. Dazu erstellt man in der Regel eine .js-Datei, die man dann mit entsprechenden (Text)-Editoren bearbeiten kann. Die Datei könnte zum Beispiel `meinSkript.js` heißen und würde durch `<script src="meinSkript.js"></script>` im head in eure Webseite eingebunden.
 
-Neben dem Laden externer Skripte kann man auch den HTML-Code selber bearbeiten und interaktiv gestalten. Hier ein kurzes Beispiel wie ein Button erstellt wird, der beim Klicken das aktuelle Datum anzeigt:
+Neben dem Laden externer Skripte kann man auch den JavaScript-Code auch direkt innerhalb des `<script>` Tags im header erstellen. Hier ein kurzes Beispiel wie ein Button erstellt wird, der beim Klicken das aktuelle Datum anzeigt:
 
 ```
 <html>
+
+<head>
+
+    <script>
+        function myFunction() {
+            document.getElementById('demo').innerHTML = Date()
+        }
+    </script>
+
+</head>
+
 <body>
 
-<h2>Mein erster Button</h2>
+    <h2>Mein erster Button</h2>
 
-<button type="button"
-onclick="document.getElementById('demo').innerHTML = Date()">
-Datum und Uhrzeit</button>
+    <button type="button" onclick="myFunction()">
+        Datum und Uhrzeit
+    </button>
 
-<p id="demo"></p>
+    <p id="demo"></p>
 
 </body>
-</html> 
+
+</html>
 ```
 
 ![First webpage](https://github.com/sggtgi/webdev/blob/main/images/firstButton.PNG)
+
+Auf der Webseite sind dann die Elemente `<h2>`, also die Überschrift, der Button (`<button>`) und ein paragraph, mit der id "demo", der zunächst noch keinen Inhalt hat. Dem button-Event `onclick` wird dann die Funktion `myFunction()` zugwiesen, die oben im head definiert wurde. Das bedeutet, beim klicken auf den button, wird die Funktion ausgeführt. Die Funktion spricht dann das Element "demo" über seine id an (`document.getElementById('demo').innerHTML`) und ordnet diesem das Datum (`Date()`) zu. Damit erscheint, wie auf dem Bild zu sehen, unter dem Button beim Paragraph das aktuelle Datum.
+
+So kann man die eigene Webseite selber mit dynamischen Inhalten füllen indem man eigene Funktionen erstellt oder vorgefertigte Funktionen aus packages wie Leaflet nutzt. Wie das funktioniert zeigen wir auf dieser Wiki-Seite: [Leaflet](https://github.com/sggtgi/webdev/wiki/Leaflet).
