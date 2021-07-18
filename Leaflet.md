@@ -18,7 +18,7 @@ einladen. Wir nutzen aber erstmal den einfacheren Weg und laden eine gehostete V
 ```
 
 # Leaflet
-Um eine Karte auf unserer Webseite anzuzeigen brauchen wir zuerst einen HTML-Container der diese enthält. Dazu wird im ´<body>´ ein ´<div>´-Element hinzugefügt, das z.B. so aussehen könnte: `<div id="mapid"></div>`. Der Container soll später die Karte enthalten und kann jetzt über CSS und JS Code angepasst werden. Zum Beispiel können wir die Größe der Karte mit CSS über `#mapid { height: 500px; }` anpassen.
+Um eine Karte auf unserer Webseite anzuzeigen brauchen wir zuerst einen HTML-Container der diese enthält. Dazu wird im `<body>` ein `<div>`-Element hinzugefügt, das z.B. so aussehen könnte: `<div id="mapid"></div>`. Der Container soll später die Karte enthalten und kann jetzt über CSS und JS Code angepasst werden. Zum Beispiel können wir die Größe der Karte mit CSS über `#mapid { height: 500px; }` anpassen.
 
 Um dem Container nun auch wirklich eine Karte zuzuweisen müssen wir diese Karte zuerst mit JS definieren. 
 
@@ -58,15 +58,12 @@ Der Code für eine Webseite mit einer OSM Karte und einem Marker auf der Schule 
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 
     <style>
+
         #mapid {
             height: 500px;
         }
 
     </style>
-
-    <script>
-        var sggt = L.marker([51.9094, 8.3785]).addTo(map)
-    </script>
 
 </head>
 
@@ -85,6 +82,8 @@ Der Code für eine Webseite mit einer OSM Karte und einem Marker auf der Schule 
         maxZoom: 18
     }).addTo(map);
 
+    var sggt = L.marker([51.9094, 8.3785]).addTo(map)
+
     sggt.bindPopup("Städtisches Gymnasium Gütersloh<br>Mein erster Marker!")
 
 </script>
@@ -93,3 +92,41 @@ Der Code für eine Webseite mit einer OSM Karte und einem Marker auf der Schule 
 ```
 
 ### (OpenSenseMap) Daten hinzufügen
+Nun wird es interessant, denn wir wollen dynamisch Daten von einem externen Dienst zur Karte laden. Dabei sollen Daten eines Sensors von der OpenSenseMap auf der Karte im Popup eines Markers angezeigt. Zunächst wird die id der Sensebox benötigt, von der die Daten geladen werden sollen. Diese findet ihr zum Beispiel in der Adresszeile eures Browsers, wenn die entsprechende Box auf der OpenSenseMap angewählt ist. Mit der Funktion `fetch()` werden nun die Daten über eine Schnittstelle zur OpenSenseMap, eine sogenannte API, geladen. Dazu müsst ihr im folgenden Code `_mySenseboxID_` durch die id eurer Sensebox ersetzen. 
+
+```
+fetch(
+    "https://api.opensensemap.org/boxes/_mySenseboxID_?format=json"
+)
+    .then((response) => response.json())
+    .then((data) => showSensebox(data));
+```
+
+Hier werden die Daten von der opensensemap im JSON Format abgefragt und dann an die Funktion `showSensebox()` übergeben. Diese Funktion müssen wir aber erstmal noch definieren. Die Funktion könnte zum Beispiel so aussehen:
+
+```
+function showSensebox(senseboxJson) {
+
+    var mysensebox = L.marker([
+        senseboxJson.currentLocation.coordinates[1],
+        senseboxJson.currentLocation.coordinates[0]
+    ]).addTo(map);
+
+    var sensor = senseboxJson.sensors[1];
+
+    mysensebox.bindPopup(
+        sensor.title +
+        ": " +
+        sensor.lastMeasurement.value +
+        " " +
+        sensor.unit +
+        "\n" +
+        "Timestamp: " +
+        sensor.lastMeasurement.createdAt 
+    );
+}
+```
+
+Dabei werden im Prinzip die selben Schritte wie bereits zuvor für den Marker mit Popup durchgeführt, nur dass hier die SenseBox-Daten genutzt werden. Diese werden als senseboxJson an die Funktion übergeben und dann in der Funktion weiter verarbeitet. Beispielsweise wird, um den Marker an der selben Stelle wie die SenseBox zu erstellen, die Koordinate der SenseBox direkt aus den Daten der openSenseMap übernommen (`senseboxJson.currentLocation.coordinates`). Da die Daten der OpenSenseMap alle Sensoren abdeckt suche wir uns erstmal einen davon aus, in diesem Fall den ersten Sensor und ordnen diesen der Variablen `sensor` zu (`var sensor = senseboxJson.sensors[1];`). Danach wird ein Popup für den Marker erstellt, das den Namen des Sensors (`sensor.title`), dessen letzte Messung (`sensor.lastMeasurement.value`) und den Zeitpunkt der letzten Messung enthält (`sensor.lastMeasurement.createdAt`).
+
+Wenn ihr die Code-Blöcke von `fetch()` und `showSensebox()` eurem Skript hinzufügt sollte automatisch der entsprechende Marker auf eurer Karte erscheinen.
