@@ -20,3 +20,14 @@ Um gemeinsam am Code zu arbeiten werden verschiedene git-Befehle genutzt. Ein pa
 
 
 # GitHub Pages
+- GitHub Account notwendig
+- repository `_username_.github.io` bei GitHub anlegen 
+  - Geht auf euren GitHub Account (github.com)
+  - `Repositories`
+  - `New`
+  - repository name: _username_.github.io
+  - `Create repository`
+- Verschiedene Optionen:
+  - Code aus anderem repository importieren (`import code`)
+  - Dateien hochladen ("uploading an existing file")
+  - Neue Dateien erstellen ("creating a new file")
