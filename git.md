@@ -15,7 +15,7 @@ Um die Dateien zu erstellen könnt ihr in Windows einfach einen Texteditor öffn
 
 ## Einrichtung 
 Meldet euch nun zuerst mit eurem GitHub-Account auf [github.com](https://github.com/) an. Danach führt ihr die folgenden Schritte durch:
-1. Legt ein neues repository mit dem Namen `_yourusername_.github.io` an. 
+1. Legt ein neues repository mit dem Namen `yourusername.github.io` an. 
 2. Lade die Dateien deiner Webseite in dem repository hoch
 **Fertig ist deine erste eigene über das Internet erreichbare Webseite!**
 
@@ -23,16 +23,18 @@ Falls dir das zu schnell ging, hier eine genauere Erläuterung der beiden Schrit
 
 ### Neues repository anlegen
 - Klicke nach der Anmeldung mit deinem Account auf den grünen Button `New` links neben _Repositories_
-- Gib als _Repository name_ `_yourusername_.github.io` ein, wobei du _yourusername_ durch deinen Nutzernamen ersetzt (also z.B. sggtgi.github.io)
-- Klicke auf _Create repository_
+- Gib als _Repository name_ `yourusername.github.io` ein, wobei du _yourusername_ durch deinen Nutzernamen ersetzt (also z.B. sggtgi.github.io)
+- Klicke auf `Create repository`
 Nun hast du dein eigenes repository erstellt und musst als nächstes deine Dateien hochladen.
 
 ### Dateien hochladen
-- Klicke auf der Seite die jetzt erscheint auf _uploading an existing file_. 
+- Klicke auf der Seite die jetzt erscheint auf [uploading an existing file](). 
 - Lade die Dateien per drag-and-drop über das entsprechende Feld
 (- Füge eine commit-message hinzu damit du weißt was du in diesem commit für Änderungen vorgenommen hast, z.B. "initial upload")
-- Klicke auf _Commit changes_
+- Klicke auf `Commit changes`
 
 Möglicherweise musst du nun ein paar Minuten warten aber dann sollte in deinem repository angezeigt werden, dass deine Webseite aktiv ist und du kannst auf das entsprechende Symbol klicken:
+
 ![GitHub Pages aktiv](https://github.com/sggtgi/webdev/blob/main/images/pages_active.PNG)
+
 Oder du rufst die Seite einfach mit dem Link yourusername.github.io über den Browser deiner Wahl auf dem Gerät deiner Wahl auf!
