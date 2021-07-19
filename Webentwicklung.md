@@ -73,7 +73,7 @@ Es gibt verschiedene Möglichkeiten den style von Elementen zu verändern:
 
 </head>
 ````
-* **External** - externe .css-Datei die über einen <link> im `<head>` geladen wird
+* **External** - externe .css-Datei die über einen `<link>` im `<head>` geladen wird
 ````
 <head>
      ...
