@@ -41,11 +41,11 @@ In diesem Beispiel haben wir die maximale Zoom Stufe der Karte auf 18 gesetzt un
 
 Damit hätten wir eine Webseite auf der eine interaktive Karte angezeigt wird. Jetzt soll diese aber noch mit Inhalten gefüllt werden. Ein Beispiel dafür wäre ein Marker. Die Dokumentation zu den möglichen Einstellungen eines Markers findet ihr [hier](https://leafletjs.com/reference-1.7.1.html#marker). Um einen Marker auf das Städtische Gymnasium Gütersloh zu setzen könnte der Code so aussehen:
 
-`var sggt = L.marker([51.9094, 8.3785]).addTo(map);`
+**`var sggt = L.marker([51.9094, 8.3785]).addTo(map);`**
 
 Die entsprechenden Koordinaten können unter anderem in Google Maps ganz einfach gefunden werden, indem man einen Rechtsklick auf den Ort macht, von dem man gerne die Koordinate wissen möchte.
 
-Um das ganze etwas interaktiver zu gestalten kann der Marker auch noch um ein Popup erweitert werden. Dazu wird mit der Funktion `bindPopup(_content_)` dem Marker einfach der Inhalt zugewiesen, der beim Klicken auf den Marker erscheinen soll. Z.B.: `sggt.bindPopup("Städtisches Gymnasium Gütersloh<br>Mein erster Marker!");`
+Um das ganze etwas interaktiver zu gestalten kann der Marker auch noch um ein Popup erweitert werden. Dazu wird mit der Funktion `bindPopup(_content_)` dem Marker einfach der Inhalt zugewiesen, der beim Klicken auf den Marker erscheinen soll. Z.B.: **`sggt.bindPopup("Städtisches Gymnasium Gütersloh<br>Mein erster Marker!");`**
 
 Der Code für eine Webseite mit einer OSM Karte und einem Marker auf der Schule könnte dann so aussehen:
 
@@ -94,17 +94,17 @@ Der Code für eine Webseite mit einer OSM Karte und einem Marker auf der Schule 
 ### (OpenSenseMap) Daten hinzufügen
 Nun wird es interessant, denn wir wollen dynamisch Daten von einem externen Dienst zur Karte laden. Dabei sollen Daten eines Sensors von der [OpenSenseMap](https://opensensemap.org/) auf der Karte im Popup eines Markers angezeigt werden. Zunächst wird die id der Sensebox benötigt, von der die Daten geladen werden sollen. Diese findet ihr zum Beispiel in der Adresszeile eures Browsers, wenn die entsprechende Box auf der OpenSenseMap angewählt ist. Mit der Funktion `fetch()` werden nun die Daten über eine Schnittstelle zur OpenSenseMap, eine sogenannte API, geladen. Dazu müsst ihr im folgenden Code `_mySenseboxID_` durch die id eurer Sensebox ersetzen. 
 
-```
+**```
 fetch(
     "https://api.opensensemap.org/boxes/_mySenseboxID_?format=json"
 )
     .then((response) => response.json())
     .then((data) => showSensebox(data));
-```
+```**
 
 Hier werden die Daten von der opensensemap im JSON Format abgefragt und dann an die Funktion `showSensebox()` übergeben. Diese Funktion müssen wir aber erst noch definieren. Die Funktion könnte zum Beispiel so aussehen:
 
-```
+**```
 function showSensebox(senseboxJson) {
 
     var mysensebox = L.marker([
@@ -125,7 +125,7 @@ function showSensebox(senseboxJson) {
         sensor.lastMeasurement.createdAt 
     );
 }
-```
+```**
 
 Dabei werden im Prinzip die selben Schritte wie bereits zuvor für den Marker mit Popup durchgeführt, nur dass hier die SenseBox-Daten genutzt werden. Diese werden als senseboxJson an die Funktion übergeben und dann in der Funktion weiter verarbeitet. Beispielsweise wird, um den Marker an der selben Stelle wie die SenseBox zu erstellen, die Koordinate der SenseBox direkt aus den Daten der openSenseMap übernommen (`senseboxJson.currentLocation.coordinates`). Da die Daten der OpenSenseMap alle Sensoren abdeckt suchen wir uns erstmal einen davon aus, in diesem Fall den ersten Sensor und ordnen diesen der Variablen `sensor` zu (`var sensor = senseboxJson.sensors[1];`). Danach wird ein Popup für den Marker erstellt, das den Namen des Sensors (`sensor.title`), dessen letzte Messung (`sensor.lastMeasurement.value`) und den Zeitpunkt der letzten Messung enthält (`sensor.lastMeasurement.createdAt`).
 
