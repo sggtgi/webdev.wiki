@@ -28,7 +28,7 @@ Damit wird die Karte initialisiert (im Container mapid). ´.setView(center, zoom
 
 ## Hintergrundkarte
 
-Nun fehlt uns aber noch die eigentliche Karte die angezeigt wird. Diese kann beziehen wir von OpenStreetMap mit diesem Befehl:
+Nun fehlt uns aber noch die eigentliche Karte die angezeigt wird. Diese beziehen wir von OpenStreetMap mit diesem Befehl:
 ```
     var osmlayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: 'Map data: &copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors',
